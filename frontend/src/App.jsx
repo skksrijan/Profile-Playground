@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import axios from "axios";
 import "./App.css";
 
-const API = import.meta.env.VITE_API_URL || "http://localhost:5000";
+const API = https://profile-playground.onrender.com;
 
 function App() {
   const [profile, setProfile] = useState(null);
