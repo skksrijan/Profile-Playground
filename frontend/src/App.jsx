@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import axios from "axios";
 import "./App.css";
 
-const API = "http://localhost:5000";
+const API = import.meta.env.VITE_API_URL || "http://localhost:5000";
 
 function App() {
   const [profile, setProfile] = useState(null);
@@ -25,51 +25,54 @@ function App() {
   }
 
   return (
-    <div className="container">
-      <h1>Candidate Profile Playground</h1>
-      <hr />
+    <div className="page">
+      <header className="header">
+        <h1>Candidate Profile Playground</h1>
+      </header>
 
-      {profile && (
-        <div className="profile">
-          <h2>{profile.name}</h2>
-          <p>{profile.education}</p>
-          <p>
-            <a href={profile.github} target="_blank">
-              GitHub
-            </a>{" "}
-            |{" "}
-            <a href={profile.linkedin} target="_blank">
-              LinkedIn
-            </a>
-          </p>
-        </div>
-      )}
+      <main className="container">
+        {profile && (
+          <section className="profile-card">
+            <h2>{profile.name}</h2>
+            <p>{profile.education}</p>
+            <div className="links">
+              <a href={profile.github} target="_blank">GitHub</a>
+              <a href={profile.linkedin} target="_blank">LinkedIn</a>
+            </div>
+          </section>
+        )}
 
-      <h2>Search Projects by Skill</h2>
+        <section className="search-section">
+          <h3>Search Projects by Skill</h3>
+          <div className="search-bar">
+            <input
+              type="text"
+              placeholder="Type Python, React, ML..."
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+            />
+            <button onClick={handleSearch}>Search</button>
+          </div>
+        </section>
 
-      <div className="search-bar">
-        <input
-          type="text"
-          placeholder="Type a skill (e.g. Python, React, ML)..."
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-        />
-        <button onClick={handleSearch}>Search</button>
-      </div>
+        <section className="projects">
+          {projects.map((p) => (
+            <div key={p.id} className="project-card">
+              <h4>{p.title}</h4>
+              <p>{p.description}</p>
+              {p.link && (
+                <a href={p.link} target="_blank" className="project-link">
+                  View Project →
+                </a>
+              )}
+            </div>
+          ))}
+        </section>
+      </main>
 
-      <h2>Projects</h2>
-
-      {projects.map((p) => (
-        <div key={p.id} className="project">
-          <b>{p.title}</b>
-          <p>{p.description}</p>
-          {p.link && (
-            <a href={p.link} target="_blank">
-              Project Link
-            </a>
-          )}
-        </div>
-      ))}
+      <footer className="footer">
+        Built by Srijan Kumar
+      </footer>
     </div>
   );
 }
