@@ -8,20 +8,38 @@ function App() {
   const [profile, setProfile] = useState(null);
   const [projects, setProjects] = useState([]);
   const [query, setQuery] = useState("");
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
   useEffect(() => {
     async function loadData() {
-      const profileRes = await axios.get(API + "/profile");
-      const projectsRes = await axios.get(API + "/projects");
-      setProfile(profileRes.data);
-      setProjects(projectsRes.data);
+      try {
+        setLoading(true);
+        setError("");
+
+        // Increased timeout to handle Render cold start
+        const profileRes = await axios.get(API + "/profile", { timeout: 20000 });
+        const projectsRes = await axios.get(API + "/projects", { timeout: 20000 });
+
+        setProfile(profileRes.data);
+        setProjects(projectsRes.data);
+      } catch (err) {
+        console.error("Error connecting to backend:", err);
+        setError("Backend is waking up... Please wait a few seconds and refresh.");
+      } finally {
+        setLoading(false);
+      }
     }
     loadData();
   }, []);
 
   async function handleSearch() {
-    const res = await axios.get(API + "/search?q=" + query);
-    setProjects(res.data);
+    try {
+      const res = await axios.get(API + "/search?q=" + query, { timeout: 20000 });
+      setProjects(res.data);
+    } catch (err) {
+      setError("Search failed. Backend might be waking up, please try again.");
+    }
   }
 
   return (
@@ -31,43 +49,61 @@ function App() {
       </header>
 
       <main className="container">
-        {profile && (
+
+        {loading && (
+          <p style={{ textAlign: "center", fontSize: "18px" }}>
+            Loading... If this is the first visit, server may take 10–20 seconds to wake.
+          </p>
+        )}
+
+        {error && (
+          <p style={{ textAlign: "center", color: "red", fontSize: "16px" }}>
+            {error}
+          </p>
+        )}
+
+        {!loading && profile && (
           <section className="profile-card">
             <h2>{profile.name}</h2>
             <p>{profile.education}</p>
             <div className="links">
-              <a href={profile.github} target="_blank">GitHub</a>
-              <a href={profile.linkedin} target="_blank">LinkedIn</a>
+              <a href={profile.github} target="_blank" rel="noreferrer">GitHub</a>
+              <a href={profile.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
             </div>
           </section>
         )}
 
-        <section className="search-section">
-          <h3>Search Projects by Skill</h3>
-          <div className="search-bar">
-            <input
-              type="text"
-              placeholder="Type Python, React, ML..."
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-            />
-            <button onClick={handleSearch}>Search</button>
-          </div>
-        </section>
-
-        <section className="projects">
-          {projects.map((p) => (
-            <div key={p.id} className="project-card">
-              <h4>{p.title}</h4>
-              <p>{p.description}</p>
-              {p.link && (
-                <a href={p.link} target="_blank" className="project-link">
-                  View Project →
-                </a>
-              )}
+        {!loading && (
+          <section className="search-section">
+            <h3>Search Projects by Skill or Keyword</h3>
+            <div className="search-bar">
+              <input
+                type="text"
+                placeholder="Type Python, React, ML..."
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+              />
+              <button onClick={handleSearch}>Search</button>
             </div>
-          ))}
-        </section>
+          </section>
+        )}
+
+        {!loading && (
+          <section className="projects">
+            {projects.map((p) => (
+              <div key={p.id} className="project-card">
+                <h4>{p.title}</h4>
+                <p>{p.description}</p>
+                {p.link && (
+                  <a href={p.link} target="_blank" rel="noreferrer" className="project-link">
+                    View Project →
+                  </a>
+                )}
+              </div>
+            ))}
+          </section>
+        )}
+
       </main>
 
       <footer className="footer">
