@@ -1,61 +1,97 @@
-/* Global light mode reset */
 body {
   margin: 0;
-  padding: 0;
-  background-color: #ffffff;
+  font-family: "Segoe UI", sans-serif;
+  background: #f5f7fb;
   color: #222;
-  font-family: Arial, sans-serif;
 }
 
-/* Center main container */
+.page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.header {
+  background: #1f2937;
+  color: white;
+  padding: 20px;
+  text-align: center;
+}
+
 .container {
   max-width: 900px;
-  margin: 0 auto;
-  padding: 40px 20px;
+  margin: auto;
+  padding: 30px 20px;
 }
 
-/* Profile section */
-.profile {
-  margin-bottom: 20px;
+.profile-card {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+  text-align: center;
+  margin-bottom: 30px;
 }
 
-/* Search bar */
-.search-bar {
-  margin: 15px 0;
+.links a {
+  margin: 0 10px;
+  text-decoration: none;
+  color: #2563eb;
+  font-weight: 500;
+}
+
+.search-section {
+  text-align: center;
+  margin-bottom: 30px;
 }
 
 .search-bar input {
-  padding: 6px;
-  width: 220px;
-  font-size: 14px;
+  padding: 8px;
+  width: 250px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
 }
 
 .search-bar button {
-  padding: 6px 12px;
+  padding: 8px 14px;
   margin-left: 8px;
+  border: none;
+  background: #2563eb;
+  color: white;
+  border-radius: 6px;
   cursor: pointer;
 }
 
-/* Project entries */
-.project {
-  margin-bottom: 20px;
+.search-bar button:hover {
+  background: #1e4fd1;
 }
 
-.project p {
-  margin: 5px 0;
+.projects {
+  display: grid;
+  gap: 20px;
 }
 
-hr {
-  margin: 20px 0;
+.project-card {
+  background: white;
+  padding: 18px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.04);
 }
 
-.skills {
-  margin: 10px 0 20px 0;
+.project-card h4 {
+  margin: 0 0 8px;
 }
 
-.skills button {
-  margin: 5px;
-  padding: 5px 10px;
-  cursor: pointer;
-  font-size: 13px;
+.project-link {
+  color: #2563eb;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.footer {
+  margin-top: auto;
+  background: #1f2937;
+  color: white;
+  text-align: center;
+  padding: 12px;
 }
